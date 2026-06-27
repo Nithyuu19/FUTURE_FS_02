@@ -1,0 +1,39 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.filter-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-3);
+  font-size: 1.1rem;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.filter-search {
+  padding-left: 2rem;
+}
+
+.filter-select {
+  width: auto;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.filter-clear {
+  color: var(--color-text-3);
+  white-space: nowrap;
+}

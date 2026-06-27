@@ -1,0 +1,89 @@
+{
+  "folders": [
+    {
+      "name": "🖥  Server (Node/Express)",
+      "path": "./server"
+    },
+    {
+      "name": "🎨  Client (React/Vite)",
+      "path": "./client"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.eol": "\n",
+    "terminal.integrated.env.osx": {},
+    "terminal.integrated.env.linux": {},
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact"
+    },
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+      "*.jsx": "${capture}.css",
+      "*.js":  "${capture}.test.js",
+      "package.json": "package-lock.json, .env.example, .env, vite.config.*"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss",
+      "mongodb.mongodb-vscode",
+      "humao.rest-client",
+      "PKief.material-icon-theme",
+      "christian-kohler.path-intellisense",
+      "dsznajder.es7-react-js-snippets"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug Server",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:🖥  Server (Node/Express)}/server.js",
+        "envFile": "${workspaceFolder:🖥  Server (Node/Express)}/.env",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Server (dev)",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🖥  Server (Node/Express)}" },
+        "group": "build",
+        "presentation": { "panel": "dedicated", "reveal": "always" }
+      },
+      {
+        "label": "Start Client (dev)",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🎨  Client (React/Vite)}" },
+        "group": "build",
+        "presentation": { "panel": "dedicated", "reveal": "always" }
+      },
+      {
+        "label": "Install All Dependencies",
+        "type": "shell",
+        "command": "cd server && npm install && cd ../client && npm install",
+        "options": { "cwd": "${workspaceFolder:🖥  Server (Node/Express)}/.." },
+        "group": "build"
+      },
+      {
+        "label": "Seed Database",
+        "type": "shell",
+        "command": "npm run seed",
+        "options": { "cwd": "${workspaceFolder:🖥  Server (Node/Express)}" },
+        "group": "build"
+      }
+    ]
+  }
+}

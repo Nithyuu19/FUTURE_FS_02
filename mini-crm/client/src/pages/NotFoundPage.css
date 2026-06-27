@@ -1,0 +1,31 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8);
+  gap: var(--space-4);
+}
+
+.notfound-code {
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--color-border-2);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-family: var(--font-mono);
+}
+
+.notfound-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.notfound-sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-3);
+  max-width: 320px;
+}

@@ -1,0 +1,169 @@
+### Mini CRM — API Test File
+### Install "REST Client" extension (humao.rest-client) to run these
+### Click "Send Request" above any request block
+
+@base = http://localhost:5000/api/v1
+@token = PASTE_YOUR_TOKEN_HERE
+
+# ─────────────────────────────────────────────
+# AUTH
+# ─────────────────────────────────────────────
+
+### Register new user
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Admin",
+  "email": "test@minicrm.com",
+  "password": "test123",
+  "role": "admin"
+}
+
+###
+
+### Login  ← Run this first, copy token into @token above
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@minicrm.com",
+  "password": "admin123"
+}
+
+###
+
+### Get current user
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+### Logout
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}
+
+# ─────────────────────────────────────────────
+# LEADS
+# ─────────────────────────────────────────────
+
+### Get all leads
+GET {{base}}/leads
+Authorization: Bearer {{token}}
+
+###
+
+### Get leads — filtered by status
+GET {{base}}/leads?status=new&page=1&limit=10
+Authorization: Bearer {{token}}
+
+###
+
+### Get leads — search
+GET {{base}}/leads?search=alice
+Authorization: Bearer {{token}}
+
+###
+
+### Get leads — filter by source
+GET {{base}}/leads?source=website
+Authorization: Bearer {{token}}
+
+###
+
+### Create a lead
+POST {{base}}/leads
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "+91-9876543210",
+  "company": "Example Corp",
+  "source": "manual",
+  "status": "new",
+  "message": "Interested in pricing"
+}
+
+###
+
+### Get single lead — replace ID
+GET {{base}}/leads/LEAD_ID_HERE
+Authorization: Bearer {{token}}
+
+###
+
+### Update lead
+PUT {{base}}/leads/LEAD_ID_HERE
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "company": "New Company Name",
+  "followUpDate": "2025-02-01"
+}
+
+###
+
+### Update status only
+PATCH {{base}}/leads/LEAD_ID_HERE/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "contacted"
+}
+
+###
+
+### Add note to lead
+POST {{base}}/leads/LEAD_ID_HERE/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Called the client, they want a demo next week."
+}
+
+###
+
+### Delete note
+DELETE {{base}}/leads/LEAD_ID_HERE/notes/NOTE_ID_HERE
+Authorization: Bearer {{token}}
+
+###
+
+### Delete lead (admin only)
+DELETE {{base}}/leads/LEAD_ID_HERE
+Authorization: Bearer {{token}}
+
+# ─────────────────────────────────────────────
+# DASHBOARD
+# ─────────────────────────────────────────────
+
+### Get stats
+GET {{base}}/dashboard/stats
+Authorization: Bearer {{token}}
+
+# ─────────────────────────────────────────────
+# PUBLIC CONTACT FORM
+# ─────────────────────────────────────────────
+
+### Submit contact form (public — no token needed)
+POST {{base}}/contact
+Content-Type: application/json
+
+{
+  "name": "Website Visitor",
+  "email": "visitor@example.com",
+  "phone": "+91-9988776655",
+  "company": "Visitor Corp",
+  "message": "I found you on Google and want to learn more.",
+  "source": "website"
+}
+
+###
+
+### Health check
+GET http://localhost:5000/health

@@ -1,0 +1,9 @@
+/* LeadsListPage — minimal overrides; most styles come from global.css */
+
+.leads-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
